@@ -29,6 +29,7 @@ var config = {};
 Object.defineProperty(config, "__esModule", { value: true });
 var _default$6 = config.default = {
   default: {
+    spellcheck: false,
     aiButtons: {}
   },
   validator() {
@@ -46,6 +47,7 @@ const controller = ({ strapi }) => ({
   },
   aiButtons(ctx) {
     ctx.body = {
+      spellcheck: strapi.plugin("jodit-editor").config("spellcheck") === true,
       buttons: strapi.plugin("jodit-editor").service("service").getPublicAiButtons()
     };
   },

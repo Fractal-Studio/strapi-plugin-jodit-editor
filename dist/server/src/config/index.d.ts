@@ -1,5 +1,6 @@
 declare const _default: {
     default: {
+        spellcheck: boolean;
         aiButtons: {};
     };
     validator(): void;

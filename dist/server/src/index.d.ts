@@ -10,6 +10,7 @@ declare const _default: {
     }) => void;
     config: {
         default: {
+            spellcheck: boolean;
             aiButtons: {};
         };
         validator(): void;

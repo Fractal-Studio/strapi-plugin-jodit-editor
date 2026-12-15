@@ -11,6 +11,7 @@ const controller = ({ strapi }: { strapi: Core.Strapi }) => ({
 
   aiButtons(ctx) {
     ctx.body = {
+      spellcheck: strapi.plugin('jodit-editor').config('spellcheck') === true,
       buttons: strapi.plugin('jodit-editor').service('service').getPublicAiButtons(),
     };
   },

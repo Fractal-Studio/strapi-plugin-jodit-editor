@@ -668,6 +668,7 @@ const JoditInput: React.FC<JoditInputProps> = ({
 
   // Media library state (following CKEditor pattern)
   const [mediaLibVisible, setMediaLibVisible] = useState(false);
+  const [spellcheck, setSpellcheck] = useState(false);
   const [aiButtons, setAiButtons] = useState<AiButtonConfig[]>([]);
   const [aiModal, setAiModal] = useState<AiModalState>({
     isOpen: false,
@@ -692,10 +693,11 @@ const JoditInput: React.FC<JoditInputProps> = ({
           return;
         }
 
+        setSpellcheck(response.data?.spellcheck === true);
         setAiButtons(Array.isArray(response.data?.buttons) ? response.data.buttons : []);
       })
       .catch((error) => {
-        console.warn('Jodit: failed to load AI buttons configuration', error);
+        console.warn('Jodit: failed to load editor configuration', error);
       });
 
     return () => {
@@ -904,6 +906,7 @@ const JoditInput: React.FC<JoditInputProps> = ({
     readonly: disabled || options.readonly || false,
     height: height,
     toolbar: showToolbar,
+    spellcheck,
     adaptive: false,            // Отключает общую адаптивность
     toolbarAdaptive: false,     // Запрещает прятать кнопки в "три точки"
     addNewLine: false,          // Отключает плавающую кнопку вставки строки около таблиц/медиа
@@ -1115,6 +1118,7 @@ const JoditInput: React.FC<JoditInputProps> = ({
     formatMessage,
     toggleMediaLib,
     handleFileUpload,
+    spellcheck,
     aiButtons,
     runAiClean
   ]);

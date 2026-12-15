@@ -35,10 +35,17 @@ To enable the plugin, add the following configuration to your `config/plugins.ts
 export default ({ env }) => ({
   ...,
   'jodit-editor': {
-    enabled: true
+    enabled: true,
+    config: {
+      spellcheck: true,
+    },
   }
 });
 ```
+
+Set `spellcheck` to `true` to enable the browser's spell checker when Jodit opens.
+It defaults to `false`. Users can toggle it from the toolbar. Available languages
+depend on the browser's dictionaries. This setting works without AI buttons.
 
 ### AI Clean Button Configuration
 
