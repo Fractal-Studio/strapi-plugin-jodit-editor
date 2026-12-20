@@ -1106,9 +1106,6 @@ const JoditInput: React.FC<JoditInputProps> = ({
     allowTabNavigation: true,
     askBeforePasteHTML: false,
     askBeforePasteFromWord: false,
-    cleanHTML: {
-      disableCleanFilter: 'true',
-    },
   }), [
     disabled,
     height,
